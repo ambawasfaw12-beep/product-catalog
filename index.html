@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Catalog</title>
+    <link rel="stylesheet" href="catalog.css">
+</head>
+
+<body>
+    <nav class="navigation">
+        <div class="navigation-box">
+            <div class="container-logo">
+                <div class="logo">
+                    <img class="logo-picture" src="bag.png" alt="shopping_bag">
+                    <span class="log-text">Product Catalog</span>
+                </div>
+                <div class="search-box">
+                    <input type="text" placeholder="Seach Product..." class="search-input" id="searchInput">
+                    <button class="search-btn"><img src="search_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.svg"
+                            alt="search_icon"></button>
+                </div>
+            </div>
+
+            <div class="favorite-box">
+                <img src="favorite_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.svg" alt="favorite_icon">
+                <p class="favorite-text">Favorites<span id="favorited"></span></p>
+            </div>
+
+            <div class="cart-box">
+                <a href="cart.html">
+                <img src="garden_cart_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.svg" alt="cart-icon" id="cart">
+                <span id="cartcout"></span>
+                </a>
+            </div>
+        </div>
+    </nav>
+    <div onclick="closeSearchDrawer()" class="liveSearchDrawerOverlay"></div>
+    <div class="liveSearchDrawer"></div>
+
+    <div onclick="removeDrawer()" class="overlay"></div>
+    <div class="drawer-slid">
+        <div class="drawer-head">
+            <h2 class="nothing">Product Details</h2>
+            <button onclick="removeDrawer()" class="close-drawer">X</button>
+        </div>
+        <div class="Product-details">
+
+        </div>
+    </div>
+
+    <main>
+
+        <aside class="sidecontent">
+            <form class="filters-sidebar">
+                <h2>Filters</h2>
+
+                <!-- Categories Section -->
+                <details open class="filter-section">
+                    <summary>Categories</summary>
+                    <ul class="category-list">
+                        <!-- You would typically style this active class to be green in CSS -->
+                        <li class="active" id="allCategory">All Categories</li>
+                        <li class="active" id="beauty">Beauty</li>
+                        <li class="active" id="laptops">Laptops</li>
+                        <li class="active" id="smartPhone">Smartphones</li>
+                        <li class="active lastActive" id="tablets">Tablets</li>
+                    </ul>
+                </details>
+
+                <hr>
+
+                <!-- Brands Section -->
+                <details open class="filter-section">
+                    <summary>Brands</summary>
+                    <fieldset class="checkbox-group">
+                        <label><input type="checkbox" name="brand" value="all"> All Brands</label><br>
+                        <label><input type="checkbox" name="brand" value="apple"> Apple</label><br>
+                        <label><input type="checkbox" name="brand" value="samsung"> Samsung</label><br>
+                    </fieldset>
+                </details>
+
+                <hr>
+
+                <!-- Availability Section -->
+                <details open class="filter-section">
+                    <summary>Availability</summary>
+                    <fieldset class="checkbox-group">
+                        <!-- Note the 'checked' attribute on In Stock -->
+                        <label><input type="checkbox" name="availability" value="in-stock"> In Stock</label><br>
+                        <label><input type="checkbox" name="availability" value="out-of-stock"> Out of Stock</label>
+                    </fieldset>
+                </details>
+
+                <hr>
+
+                <!-- Form Actions -->
+                <div class="filter-actions filter-btn">
+                    <button type="submit" class="apply-btn">Apply Filters</button>
+                    <!-- type="reset" natively clears the form inputs -->
+                    <button type="reset" class="clear-btn">Clear Filters</button>
+                </div>
+            </form>
+        </aside>
+        <div class="container">
+            <div class="headerbox">
+                <div>
+                    <p class="show">Showing 1 to 8 out of 100 Products</p>
+                </div>
+
+                <div class="sortbox">
+                    <span class="sortindicater">Sort by:</span>
+                    <select name="sorting" id="sortProduct" class="sort-product">
+                        <option value="default">Default</option>
+                        <option value="1to100">Price Low → High</option>
+                        <option value="100to1">Price High → Low</option>
+                        <option value="ratingHtoL">Rating High → Low</option>
+                        <option value="ratingLtoH">Rating low → High</option>
+                        <option value="az">Name A → Z</option>
+                        <option value="za">Name Z → A</option>
+                    </select>
+                </div>
+            </div>
+            <section class="cardContainer">
+            </section>
+        </div>
+    </main>
+    <script src="catalog.js"></script>
+</body>
+
+</html>

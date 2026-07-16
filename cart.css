@@ -1,0 +1,16 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.cartContainer{
+    display: flex;
+    gap: 10px;
+}
+
+.cartCard{
+  border: 1px solid hsl(0, 0%, 80%);
+  border-radius: 10px;
+  padding:1.5rem 1rem;
+}
