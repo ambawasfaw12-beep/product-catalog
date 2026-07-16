@@ -14,6 +14,12 @@ const laptops = document.getElementById("laptops")
 const smartPhone = document.getElementById("smartPhone")
 const tablets = document.getElementById("tablets")
 const cartBox = document.querySelector(".cart-box")
+const pagination = document.querySelector(".pagination")
+const startcad = document.getElementById("start")
+const endcard = document.getElementById("end")
+
+const productsPerPage = 10
+let currentPage = 1
 
 const favorited = document.getElementById("favorited")
 const ProductDetails = document.querySelector(".Product-details")
@@ -171,6 +177,13 @@ function removeDrawer() {
 function displayProducts(products) {
     cardContainer.textContent = ""
 
+    const startIndex = (currentPage - 1) * productsPerPage;
+    const endIndex = startIndex + productsPerPage;
+
+    const paginatedProducts = products.slice(startIndex, endIndex);
+    startcad.textContent = startIndex 
+    endcard.textContent = endIndex
+
     if (products.length === 0) {
         const message = document.createElement("p")
         message.textContent = "No products found."
@@ -178,10 +191,36 @@ function displayProducts(products) {
         return
     }
 
-    products.forEach(product => {
+    paginatedProducts.forEach(product => {
         const card = createcard(product)
         cardContainer.append(card)
     });
+    createPagination(products);
+}
+
+function createPagination(products) {
+    pagination.textContent = "";
+
+    const totalPages = Math.ceil(products.length / productsPerPage);
+
+    for (let i = 1; i <= totalPages; i++) {
+        const pageBtn = document.createElement("button");
+      
+
+        pageBtn.textContent = i;
+
+        if (i === currentPage) {
+            pageBtn.classList.add("active-page");
+        }
+
+        pageBtn.addEventListener("click", () => {
+            currentPage = i;
+
+            displayProducts(productDatas);
+        });
+  pageBtn.classList.add("pageBtn")
+        pagination.append(pageBtn);
+    }
 }
 
 function updateCartCount() {
